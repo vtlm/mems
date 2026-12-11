@@ -1,0 +1,2 @@
+./compile.sh EXPERT="yes" POPULATE_SHALLOW="yes" BOARD="orangepioneplus"
+

@@ -1,0 +1,49 @@
+cd build-paho-mqtt-cpp-2/
+rm -rf *
+cmake ../paho.mqtt.cpp/ -DPAHO_WITH_SSL=OFF -DPAHO_WITH_MQTT_C=ON -DPAHO_BUILD_EXAMPLES=ON -DCMAKE_INSTALL_PREFIX=/opt
+cmake --build .
+cmake --install .
+sudo cmake --install .
+pushd /opt
+ls
+ls lib
+popd
+pushd /opt
+ls include/
+ls include/mqtt/
+popd
+ls
+
+
+mkdir build-paho-mqtt-cpp-riscv
+cmake -B build-paho-mqtt-cpp-riscv paho.mqtt.cpp/
+cmake -DPAHO_WITH_SSL=OFF -DPAHO_WITH_MQTT_C=ON -B build-paho-mqtt-cpp-riscv paho.mqtt.cpp/
+cmake -DPAHO_WITH_SSL=OFF -DPAHO_WITH_MQTT_C=ON -DPAHO_BUILD_EXAMPLES=ON -DCMAKE_INSTALL_PREFIX=/opt -B build-paho-mqtt-cpp-riscv paho.mqtt.cpp/
+cmake --build build-paho-mqtt-cpp-riscv/
+cmake --build build-paho-mqtt-cpp-riscv/ -j $(nproc)
+
+
+cd /mnt/milkv/
+ls
+. ./riscv-envsetup-15.2.sh
+printenv |grep CC
+export CXX=/mnt/compilers/riscv/bin/riscv64-unknown-linux-musl-g++
+export CC=/mnt/compilers/riscv/bin/riscv64-unknown-linux-musl-gcc
+cd /mnt/mqtt/libs/
+mkdir paho.mqtt.cpp-build-riscv-15.2
+cd paho.mqtt.cpp-build-riscv-15.2/
+cmake -S ../paho.mqtt.cpp/ -DPAHO_WITH_SSL=OFF -DPAHO_WITH_MQTT_C=ON
+
+
+
+#pfs
+
+
+rm -rf pfs-build-riscv-15.2/*
+cmake -B pfs-build-riscv-15.2/ pfs -D_FILE_OFFSET_BITS=64
+cmake -B pfs-build-riscv-15.2/ pfs -D_FILE_OFFSET_BITS=64 D_LARGEFILE64_SOURCE
+cmake --build pfs-build-riscv-15.2/
+
+rm -rf paho.mqtt.cpp-build-riscv-15.2/*
+cmake -B paho.mqtt.cpp-build-riscv-15.2/ -S paho.mqtt.cpp -DPAHO_WITH_SSL=OFF -DPAHO_WITH_MQTT_C=ON -D_FILE_OFFSET_BITS=64
+

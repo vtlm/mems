@@ -1,0 +1,15 @@
+export CXX=/media/nvme0n1p7/v/wrk/compilers/riscv/bin/riscv64-unknown-linux-musl-g++
+export CC=/media/nvme0n1p7/v/wrk/compilers/riscv/bin/riscv64-unknown-linux-musl-gcc
+
+
+export CXX=/mnt/compilers/riscv/bin/riscv64-unknown-linux-musl-g++
+export CC=/mnt/compilers/riscv/bin/riscv64-unknown-linux-musl-gcc
+echo $CXX
+${CXX}
+${CXX} main.cpp
+${CXX} types.hpp
+
+
+ldd --version
+readelf -h build-riscv/run-mon
+

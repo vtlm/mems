@@ -1,0 +1,11 @@
+. ./riscv-envsetup.sh
+cd ..
+cd libs/
+cd QCBOR-build-riscv/
+rm -rf *
+cd ..
+cmake -B QCBOR-build-riscv/ QCBOR
+cmake -DBUILD_SHARED_LIBS=ON -B QCBOR-build-riscv/ QCBOR
+cmake --build QCBOR-build-riscv/
+sudo cmake --install QCBOR-build-riscv/
+scp /usr/local/lib/libqcbor.so* root@192.168.0.153:/mnt/system/usr/lib/3rd

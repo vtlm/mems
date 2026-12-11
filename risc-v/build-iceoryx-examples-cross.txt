@@ -1,0 +1,54 @@
+#recheck until "here:"
+rustup target add riscv64gc-unknown-linux-gnu
+export CARGO_TARGET_RISCV64GC_UNKNOWN_LINUX_GNU_LINKER=riscv64-linux-gnu-gcc
+
+rm -rf target/ff/cc/build
+cmake -S . -B target/ff/cc/build -DBUILD_EXAMPLES=ON -DBUILD_CXX=OFF
+cmake --build target/ff/cc/build
+
+#use docker for newest glibc
+#inside container, check for work
+/mnt/compilers/riscv64-musl-ubuntu-24.04-gcc-15.2/bin/riscv64-unknown-linux-musl-gcc --version
+
+./my_build_docker.sh
+cmake -S . -B target/ff/cc/build -DBUILD_EXAMPLES=ON -DBUILD_CXX=OFF
+cmake -S . -B target/ff/cc/build -DBUILD_EXAMPLES=OFF -DCMAKE_INSTALL_PREFIX=target/ff/cc/install -DBUILD_CXX=OFF -DRUST_BUILD_ARTIFACT_PATH="$( pwd )/target/riscv64gc-unknown-linux-musl/release"
+
+###here:
+#in container:
+
+CONTAINER ID   IMAGE                  COMMAND       CREATED        STATUS                      PORTS     NAMES
+0a2e78bfb635   rust-devel:ipc-ws      "/bin/bash"   2 weeks ago    Exited (0) 11 seconds ago             xenodochial_galois
+
+cd /mnt
+#/mnt equ /wrk on host
+
+cd build-scripts
+. ./exp.sh riscv64-musl-ubuntu-24.04-gcc-15.2
+#check CC, CXX
+printenv
+
+cd IPC/iceoryx2/
+
+#build artifact
+rm -rf target/ff/cc/build
+cmake -S . -B target/ff/cc/build -DBUILD_EXAMPLES=OFF -DCMAKE_INSTALL_PREFIX=target/ff/cc/install -DBUILD_CXX=OFF -DRUST_BUILD_ARTIFACT_PATH="$( pwd )/target/riscv64gc-unknown-linux-musl/release"
+cmake --build target/ff/cc/build
+cmake --install target/ff/cc/build
+
+#build executables
+./my_build_docker.sh
+cmake --build target/ff/out-of-tree/examples/c/publish_subscribe/
+
+./my_build_docker_cross_language_communication_basics.sh
+cmake --build target/ff/out-of-tree/examples/c/cross_language_communication_basics/
+
+
+#working copy
+
+cmake -S . -B target/ff/cc/build -DBUILD_EXAMPLES=OFF -DCMAKE_INSTALL_PREFIX=target/ff/cc/install -DBUILD_CXX=OFF -DRUST_BUILD_ARTIFACT_PATH="$( pwd )/target/riscv64gc-unknown-linux-musl/release"
+cmake --build target/ff/cc/build
+cmake --install target/ff/cc/build
+
+./my_build_docker_cross_language_communication_basics.sh
+cmake --build target/ff/out-of-tree/examples/c/cross_language_communication_basics/

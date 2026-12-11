@@ -1,0 +1,11 @@
+#OPi 3lts
+picocom -b 115200 /dev/ttyUSB0
+
+#OPi 3b
+picocom -b 1500000 /dev/ttyUSB0
+
+Ctrl + A затем Ctrl + X — выход из программы
+Ctrl + A затем Ctrl + V — вывод текущих параметров соединения
+Ctrl + A затем Ctrl + U — увеличить скорость (baud rate)
+Ctrl + A затем Ctrl + D — уменьшить скорость
+Ctrl + A затем Ctrl + H — справка по командам

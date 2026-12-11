@@ -1,0 +1,3 @@
+v@orangepioneplus:~$ sudo mmcli -m 0 --set-power-state-off
+successfully set new power state in the modem
+

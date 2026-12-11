@@ -1,0 +1,4 @@
+use
+admin
+WiFi password
+for auth for config

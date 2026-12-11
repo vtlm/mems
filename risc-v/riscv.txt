@@ -1,0 +1,8 @@
+export CXX=/mnt/compilers/riscv/bin/riscv64-unknown-linux-musl-g++
+export CC=/mnt/compilers/riscv/bin/riscv64-unknown-linux-musl-gcc
+
+export CXX=/media/nvme0n1p7/v/wrk/compilers/riscv/bin/riscv64-unknown-linux-musl-g++
+export CC=/media/nvme0n1p7/v/wrk/compilers/riscv/bin/riscv64-unknown-linux-musl-gcc
+
+qemu-riscv64-static example_c_cross
+

@@ -1,0 +1,108 @@
+virtualenv esptool
+. esptool/bin/activate
+pip3 install esptool
+esptool -p /dev/ttyUSB0 flash-id
+esptool -p /dev/ttyUSB0 spi-id
+esptool -p /dev/ttyUSB0 chip-id
+esptool -p /dev/ttyUSB0 flash-id
+git clone https://github.com/martin-ger/esp32_nat_router.git
+ssh v@192.168.152.117
+git clone https://github.com/martin-ger/esp32_nat_router.git --depth=1
+cd esp32_nat_router/
+git branch
+git branch -a
+cd ..
+rm -rf esp32_nat_router/
+git clone https://github.com/martin-ger/esp32_nat_router.git
+cd esp32_nat_router/
+git branch -a
+git checkout remotes/origin/esp32_wifi_repeater
+cd ..
+cd lx/esp32_nat_router/
+esptool.py --chip esp32 --before default_reset --after hard_reset write_flash -z --flash_mode dio --flash_freq 40m --flash_size detect 0x1000  firmware_esp32/bootloader.bin 0x8000  firmware_esp32/partition-table.bin 0xf000  firmware_esp32/ota_data_initial.bin 0x20000 firmware_esp32/esp32_nat_router.bin
+esptool -p /dev/ttyUSB0 flash-id
+esptool.py --chip esp32 --before default_reset --after hard_reset write_flash -z --flash_mode dio --flash_freq 40m --flash_size detect 0x1000  firmware_esp32/bootloader.bin 0x8000  firmware_esp32/partition-table.bin 0xf000  firmware_esp32/ota_data_initial.bin 0x20000 firmware_esp32/esp32_nat_router.bin
+esptool -p /dev/ttyUSB0 flash-id
+esptool.py --chip esp32 --before default_reset --after hard_reset write_flash -z --flash_mode dio --flash_freq 40m --flash_size detect 0x1000  firmware_esp32/bootloader.bin 0x8000  firmware_esp32/partition-table.bin 0xf000  firmware_esp32/ota_data_initial.bin 0x20000 firmware_esp32/esp32_nat_router.bin
+ssh v@192.168.0.12
+ip a
+nmap
+ssh v@192.168.10.1
+nmap -sn 192.168.10.0/24
+history |grep picocom
+history |grep pico
+pico
+picocom -b 115200 /dev/ttyUSB0
+sudo apt install picocom
+picocom -b 115200 /dev/ttyUSB0
+ip a
+nmap -sn 192.168.85.0/24
+ssh v@192.168.85.62
+nmap -sn 192.168.85.0/24
+esptool -p /dev/ttyUSB0 flash-id
+ip a
+pio device monitor
+pio run -t erase -e esp32cam_ai_thinker
+pio run -t upload -e esp32cam_ai_thinker
+pio device monitor
+pio run -t erase -e esp32cam_ai_thinker
+lsusb
+pio run -t erase -e esp32cam_ai_thinker
+pio run -t upload -e esp32cam_ai_thinker
+pio device monitor
+pio run -t erase -e esp32cam_ai_thinker
+pio run -t upload -e esp32cam_ai_thinker
+pio device monitor
+pio run -t erase -e esp32cam_ai_thinker
+pio run -t upload -e esp32cam_ai_thinker
+code .
+nmap -sn 192.168.10.0/24
+pio device monitor
+pio run -t erase -e esp32cam_ai_thinker
+pio run -t upload -e esp32cam_ai_thinker
+pio device monitor
+[200~picocom -b 115200 /dev/ttyUSB0
+picocom -b 115200 /dev/ttyUSB0
+pio run -t erase -e esp32cam_ai_thinker
+pio run -t upload -e esp32cam_ai_thinker
+nmap -sn 192.168.10.0/24
+pio device monitor
+picocom -b 115200 /dev/ttyUSB0
+ip a
+nmap -sn 192.168.10.0/24
+ls /dev/ttyUSB0
+lsusb
+picocom -b 115200 /dev/ttyUSB0
+pio run -t erase -e esp32cam_ai_thinker
+pio run -t upload -e esp32cam_ai_thinker
+esptool -p /dev/ttyUSB1 flash-id
+pio run -t erase -e esp32cam_ai_thinker
+pio run -t upload -e esp32cam_ai_thinker
+pio device monitor
+pio run -t erase -e esp32cam_ai_thinker
+pio run -t upload -e esp32cam_ai_thinker
+pio device monitor
+pio run -t erase -e esp32cam_ai_thinker
+pio device monitor
+pio run -t erase -e esp32cam_ai_thinker
+pio run -t upload -e esp32cam_ai_thinker
+pio device monitor
+pio device monitor
+export PATH=$PATH:/home/v/.platformio/penv/bin/
+pio device monitor
+esptool -p /dev/ttyUSB0 flash-id
+esptool -p /dev/ttyUSB0 chip-id
+esptool -p /dev/ttyUSB0 flash-id
+nc
+nc --help
+nc -h
+nc 192.168.10.73:2323
+nc 192.168.10.144:2323
+nc 192.168.10.144 2323
+nc 192.168.10.73 2323
+nc 192.168.10.144 2323
+nc 192.168.10.73 2323
+nc 192.168.10.132 2323
+history |cut -b -30
+history |cut -b 30-
+
