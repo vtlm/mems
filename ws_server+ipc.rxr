@@ -1,0 +1,13 @@
+v@vivo:~$ docker container ls
+CONTAINER ID   IMAGE               COMMAND       CREATED       STATUS       PORTS     NAMES
+0a2e78bfb635   rust-devel:ipc-ws   "/bin/bash"   10 days ago   Up 9 days              xenodochial_galois
+
+ubuntu@vivo:/mnt/IPC/iceoryx2/target/debug/examples$ ./cross_language_communication_basics_publisher
+0 [W] "Config::global_config()"
+| No config file was loaded, a config with default values will be used.
+Send sample 1 ...
+Send sample 2 ...
+Send sample 3 ...
+
+ubuntu@vivo:/mnt/websocket/sockudo-ws$ cargo run --example my_server_4
+Received: TransmissionData { x: 9, y: 27, funky: 7309.08 }

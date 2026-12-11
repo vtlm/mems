@@ -2,9 +2,16 @@
 
 sudo ss -lp "sport = :domain"
 
+#early
 sudo systemctl stop systemd-resolved
 sudo systemctl disable systemd-resolved
 sudo systemctl mask systemd-resolved
+
+#on ubuntu 26.04
+sudo systemctl stop --now systemd-resolved systemd-resolved-monitor.socket systemd-resolved-varlink.socket
+sudo systemctl disable systemd-resolved systemd-resolved-monitor.socket systemd-resolved-varlink.socket
+sudo systemctl mask systemd-resolved systemd-resolved-monitor.socket systemd-resolved-varlink.socket
+
 
 #set static ip for wlan with
 #1 in /etc/network/interfaces
@@ -86,7 +93,7 @@ After=multi-user.target network.target dnsmasq.service dhcpcd.service
 
 [Service]
 Type=forking
-ExecStart=/usr/sbin/hostapd -B /home/v/hostapd.conf
+ExecStart=/usr/sbin/hostapd -B /etc/hostapd/hostapd.conf
 Restart=always
 RestartSec=5s
 
@@ -94,11 +101,9 @@ RestartSec=5s
 WantedBy=multi-user.target
 
 
-sudo systemctl unmask hostapd.service
-sudo systemctl enable hostapd.service
-sudo systemctl start hostapd.service
-
-
+sudo systemctl unmask hostapd_custom.service
+sudo systemctl enable hostapd_custom.service
+sudo systemctl start hostapd_custom.service
 
 
 

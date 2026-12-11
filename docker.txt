@@ -1,4 +1,8 @@
 #cmds
+
+#containers size
+docker ps --size -a
+
 docker image rm esphome/esphome:latest
 
 
@@ -62,6 +66,10 @@ docker run -it \
 
 #run examples
 
+docker run -it -u ubuntu -v ${PWD}:/mnt riscv-devel
+docker run -it --rm -u 1000 --hostname riscv-devel --name riscv-devel -v ${PWD}:/mnt riscv-devel
+docker run -it --rm -u 1000 --hostname riscv-devel --name riscv-devel --network host -v ${PWD}:/mnt riscv-devel
+
 dockerfiles/docker-x11.sh cpp-devel:deb-13.2 ${PWD}:/mnt
 ./docker-freecad.sh freecad:latest ${PWD}/freecad:/mnt
 docker-x11.sh freecad:latest ${PWD}:/mnt
@@ -71,6 +79,9 @@ docker-x11.sh occt:latest    ${PWD}:/mnt
 
 echo docker-x11.sh freecad:latest ${PWD}:/mnt >>run-in-docker.sh
 echo "docker-x11.sh freecad:latest ${PWD}:/mnt" >>run-in-docker2.sh
+
+#rust
+docker run --network host -it -v ${PWD}:/mnt rust-devel:ipc-ws
 
 #node-js
 docker run -it -v ${PWD}:/mnt node:24.1.0-bookworm /bin/bash
@@ -87,6 +98,15 @@ docker run -it --name milkv-duo256-v2-o2      -v $PWD:/mnt --network=host milkv-
 docker run --privileged -itd                  -v $(pwd):/home/work milkvtech/milkv-duo:latest   /bin/bash
 docker run --privileged -itd --name duodocker -v $(pwd):/home/work milkvtech/milkv-duo:latest   /bin/bash
 docker run --privileged -itd --name duodocker -v "$(pwd)":/home/work milkvtech/milkv-duo:latest /bin/bash
+
+
+v@vivo:/media/nvme0n1p7/v/wrk/libs$ docker run -it --hostname ubu --name ubu ubuntu:24.04
+root@ubu:/#
+exit
+v@vivo:/media/nvme0n1p7/v/wrk/libs$ docker container ls -a
+CONTAINER ID   IMAGE                        COMMAND                  CREATED          STATUS                       PORTS     NAMES
+6456fe88b237   ubuntu:24.04                 "/bin/bash"              33 seconds ago   Exited (0) 12 seconds ago              ubu
+
 
 ###
 

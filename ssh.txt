@@ -1,20 +1,3 @@
-ssh-keygen -t ecdsa -b 521
-
-ssh-copy-id -i ~/.ssh/id_ecdsa.pub v@192.168.94.117
-ssh 'v@192.168.94.117'
-
-ssh-copy-id -i ~/.ssh/id_ecdsa.pub -o ProxyJump=192.168.94.117 root@192.168.0.153
-ssh-keygen -f "/home/v/.ssh/known_hosts" -R "192.168.0.153"
-
-
-ssh -o 'ProxyJump=192.168.94.117' 'root@192.168.0.153'
-
-scp -o 'ProxyJump=192.168.94.117' mqtt/paho-mqtt-cpp-tst-build-riscv/paho-mqtt-cpp-tst  'root@192.168.0.153:/mnt/system/'
-
-
-rsync -aP ServerSideShellScripts v@192.168.0.12:~ --dry-run
-
-
 #change default port on Ubuntu 26.04
 
 ss -tlpn | grep ':22'
@@ -25,3 +8,45 @@ sudo systemctl daemon-reload
 sudo systemctl restart ssh
 sudo systemctl restart ssh.socket
 ss -tlpn | grep ':5226'
+
+
+ssh-keygen -t ecdsa -b 521
+
+ssh-copy-id -i ~/.ssh/id_ecdsa.pub v@192.168.94.117
+ssh-copy-id -i ~/.ssh/id_ecdsa.pub v@375333526167.dyndns.mts.by
+ssh-copy-id -i ~/.ssh/id_ecdsa.pub -o ProxyJump=192.168.94.117 root@192.168.0.153
+ssh-copy-id -i ~/.ssh/id_ecdsa.pub -o ProxyJump=v@375333526167.dyndns.mts.by root@192.168.0.154
+
+ssh 'v@192.168.94.117'
+
+ssh v@192.168.94.117 -p 5226
+
+
+ssh-keygen -f "/home/v/.ssh/known_hosts" -R "192.168.0.153"
+
+
+ssh -A -J 'v@375333526167.dyndns.mts.by' root@192.168.0.154
+ssh -o 'ProxyJump=v@375333526167.dyndns.mts.by' 'root@192.168.0.154'
+ssh -o 'ProxyJump=192.168.94.117' 'root@192.168.0.153'
+
+
+#current user as default on jump host
+scp -o 'ProxyJump=192.168.94.117' mqtt/paho-mqtt-cpp-tst-build-riscv/paho-mqtt-cpp-tst  'root@192.168.0.153:/mnt/system/'
+
+#named user on jump host
+scp -o 'ProxyJump=v@192.168.10.1' QCBOR-build-tst-f/test/qcbortest    'root@192.168.0.154:/mnt/system'
+scp -o 'ProxyJump=v@375333526167.dyndns.mts.by' hello_rust root@192.168.0.154:/mnt/system
+scp -o 'ProxyJump=v@375333526167.dyndns.mts.by' target/riscv64gc-unknown-linux-musl/debug/hello root@192.168.0.154:/mnt/system
+
+
+rsync -aP ServerSideShellScripts v@192.168.0.12:~ --dry-run
+
+rsync -azvP ServerSideShellScripts v@192.168.0.13:~
+rsync -azvP ServerSideShellScripts v@375333526167.dyndns.mts.by:~
+
+#copies monitor folder to path
+rsync -azvP -e 'ssh -A -J dietpi@192.168.96.62' monitor v@192.168.0.13:~/wrk/
+
+#copies contents of monitor folder to path
+rsync -azvP -e 'ssh -A -J dietpi@192.168.96.62' monitor/ v@192.168.0.13:~/wrk/ --dry-run
+rsync -azvP -e 'ssh -A -J dietpi@192.168.96.62' monitor/ v@192.168.0.13:~/wrk/mon/ --dry-run

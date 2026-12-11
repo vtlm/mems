@@ -1,0 +1,11 @@
+picocom
+
+Установка: sudo apt-get install picocom (на Debian/Ubuntu).
+Запуск: picocom -b 115200 /dev/ttyUSB0 (baudrate 115200, порт /dev/ttyUSB0).
+Выход: Ctrl+A, затем Ctrl+X.
+Помощь: Ctrl+A, затем Ctrl+H.
+
+picocom -b 115200 /dev/ttyUSB0
+
+
+nc 192.168.10.73 2323

@@ -1,3 +1,7 @@
+cmake -B --debug-find build-riscv
+cmake -B build-riscv --debug-find
+
+
 find_package(PahoMqttCpp REQUIRED)
 
 if(PahoMqttCpp_FOUND)
@@ -40,4 +44,17 @@ mkdir pfs-build
 cmake -B pfs-build pfs
 cmake --build pfs-build -j
 sudo cmake --install pfs-build
+
+
+mkdir QCBOR-build-riscv
+cmake -S QCBOR -B QCBOR-build-riscv/ -DBUILD_SHARED_LIBS=ON
+cmake --build -B QCBOR-build-riscv/
+cmake --build  QCBOR-build-riscv/
+sudo cmake --install  QCBOR-build-riscv/
+
+
+mkdir zenoh-pico-build
+cmake -S zenoh-pico -B zenoh-pico-build/
+cmake --build  zenoh-pico-build -j ${nproc}
+sudo cmake --install  zenoh-pico-build
 

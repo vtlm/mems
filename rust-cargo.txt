@@ -1,0 +1,13 @@
+cargo new iceorix2-subscriber-cargo --bin
+
+#list features w/o install
+cargo add -n sysinfo
+
+#add default and listed features
+cargo add sysinfo --features serde
+cargo add --git https://github.com/eclipse-iceoryx/iceoryx2.git iceoryx2
+
+cargo install --git https://github.com/eclipse-iceoryx/iceoryx2.git iceoryx2
+
+cargo update -p tokio
+cargo update -p tokio --precise 1.53.1

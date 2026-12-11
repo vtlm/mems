@@ -1,5 +1,5 @@
 #recheck until "here:"
-
+rustup target add riscv64gc-unknown-linux-gnu
 export CARGO_TARGET_RISCV64GC_UNKNOWN_LINUX_GNU_LINKER=riscv64-linux-gnu-gcc
 
 rm -rf target/ff/cc/build
