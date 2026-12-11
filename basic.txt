@@ -14,7 +14,12 @@ grep -r --include=*.{h,c} SAMPLE
 
 history | cut -b 8-
 
+#rm duplicate lines
+cat -n e.txt | sort -uk2 | sort -n | cut -f2- >esp32.txt
+
+
 sudo hostnamectl set-hostname orangepi3-lts-12
+timedatectl set-ntp true
 
 ls -la d*
 
@@ -23,3 +28,10 @@ ln -s ../host-tools/ host-tools
 rm -rf build-paho*
 rm -rf ~/.local/share/Trash/*
 rm -rf ~/.local/share/Trash/files/*
+
+tar -xvf riscv64-musl-ubuntu-24.04-gcc-nightly-2025.01.16-nightly.tar.xz
+
+xz --decompress DietPi_OrangePi3LTS-ARMv8-Trixie.img.xz
+
+#run in background and suppress output
+/mnt/system/usr/bin/sample_vi_od 153 mobiledetv2-pedestrian /mnt/cvimodel/mobiledetv2-pedestrian-d0-ls-448.cvimodel &>/dev/null &

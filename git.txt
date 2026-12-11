@@ -3,6 +3,7 @@
 git init
 git status
 git add *
+git add examples/*
 git status
 git commit -m "init"
 git config --global user.email "vtl_m@mail.ru"
