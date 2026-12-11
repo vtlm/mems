@@ -1,3 +1,8 @@
+one+
+cdc=1error: couldn't get IP configuration response message: Transaction timed out
+
+
+
 opi3b
 lose wi fi
 sprdwl:init_first_defrag_node: fragment replace: 5, 4

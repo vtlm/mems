@@ -9,8 +9,12 @@ find /mnt -name libflatccrt.so
 find /mnt -name lib*
 
 
+grep -ri flex --color --include="*.c"
 grep -r --include=*.{h,c} SAMPLE
+grep -r "do jepg encode" --exclude-dir=install
 
+#glibc version
+ldd --version
 
 history | cut -b 8-
 
@@ -23,3 +27,5 @@ ln -s ../host-tools/ host-tools
 rm -rf build-paho*
 rm -rf ~/.local/share/Trash/*
 rm -rf ~/.local/share/Trash/files/*
+
+/mnt/system/usr/bin/sample_vi_od 153 mobiledetv2-pedestrian /mnt/cvimodel/mobiledetv2-pedestrian-d0-ls-448.cvimodel &>/dev/null &

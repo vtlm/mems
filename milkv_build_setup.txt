@@ -45,3 +45,34 @@ export FORCE_UNSAFE_CONFIGURE=1
 build_tdl_sdk 
 scp tdl_sdk/install/bin/sample_vi_od root@192.168.0.153:/mnt/system/usr/bin
 
+
+cd /mnt
+ls
+cd milk-v/duo-buildroot-sdk-v2-o2
+export FORCE_UNSAFE_CONFIGURE=1
+. ./build/envsetup_milkv.sh 
+build_tdl_sdk 
+pwd
+
+
+#change buildroot config
+
+cd /mnt/milk-v/duo-buildroot-sdk-v2-o2/buildroot/output/milkv-duo256m-musl-riscv64-sd/
+make targets
+make menuconfig
+
+
+#for duo
+
+git clone https://github.com/milkv-duo/cvitek-tdl-sdk-cv180x.git cvitek-tdl-sdk-cv180x-orig
+export PATH=$PATH:$(pwd)/host-tools/gcc/riscv64-linux-musl-x86_64/bin/
+echo $PATH
+cd cvitek-tdl-sdk-cv180x-orig/
+cd sample/
+./compile_sample.sh 
+scp -O cvi_tdl/sample_vi_fd root@192.168.0.111:/mnt/system
+scp -O cvi_tdl/sample_vi_fd root@192.168.0.111:/mnt/system/sample_vi_fd_cvi_tdl_sdk_orig
+mpv rtsp://192.168.0.111/h264
+
+
+

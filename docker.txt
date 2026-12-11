@@ -9,6 +9,7 @@ sudo systemctl stop docker.service
 nano /lib/systemd/system/docker.service
 
 ExecStart=/usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock --data-root /path/to/new/location
+ExecStart=/usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock --data-root /media/595GB/docker
 
 or
 
@@ -81,8 +82,10 @@ docker run -d --name mqttx-web -p 80:80 emqx/mqttx-web
 docker run -d --name emqx-enterprise     -p 1883:1883 -p 8083:8083   -p 8084:8084 -p 8883:8883   -p 18083:18083   -v $PWD/data:/opt/emqx/data   -v $PWD/log:/opt/emqx/log   emqx/emqx-enterprise:5.9.0 
 docker run -d --restart unless-stopped   -p 1883:1883 -p 8083:8083   -p 8084:8084 -p 8883:8883   -p 18083:18083   -v $PWD/data:/opt/emqx/data   -v $PWD/log:/opt/emqx/log   emqx/emqx-enterprise:5.9.0
 
-docker run --privileged -itd  -v $(pwd):/home/work milkvtech/milkv-duo:latest /bin/bash
-docker run --privileged -itd --name duodocker -v $(pwd):/home/work milkvtech/milkv-duo:latest /bin/bash
+docker run -it --name milkv-duo256-v2-o2      -v $PWD:/mnt --network=host milkv-ubuntu:latest
+
+docker run --privileged -itd                  -v $(pwd):/home/work milkvtech/milkv-duo:latest   /bin/bash
+docker run --privileged -itd --name duodocker -v $(pwd):/home/work milkvtech/milkv-duo:latest   /bin/bash
 docker run --privileged -itd --name duodocker -v "$(pwd)":/home/work milkvtech/milkv-duo:latest /bin/bash
 
 ###

@@ -1,0 +1,5 @@
+#on host
+/mnt/system/usr/bin/orig/sample_vi_od  mobiledetv2-pedestrian /mnt/cvimodel/mobiledetv2-pedestrian-d0-ls-448.cvimodel
+
+#on client
+mpv rtsp://192.168.0.153/h264

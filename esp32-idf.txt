@@ -1,0 +1,24 @@
+docker run --rm -v $PWD:/project -w /project --device=/dev/ttyACM0 -e HOME=/tmp -it espressif/idf:v5.5.6
+
+idf.py menuconfig
+./build_firmware_w5500_c3.sh
+idf.py set-target esp32c3 -B build_w5500_c3   -D SDKCONFIG=sdkconfig.w5500_c3   -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.w5500_c3"   menuconfig
+idf.py set-target esp32c3 -B build_w5500_c3   -D SDKCONFIG=sdkconfig.w5500_c3   -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.w5500_c3"   menuconfig
+idf.py set-target esp32c3 -B build_w5500_c3-D SDKCONFIG=sdkconfig.w5500_c3-D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.w5500_c3"   menuconfig
+idf.py set-target esp32c3 -B build_w5500_c3 -D SDKCONFIG=sdkconfig.w5500_c3 -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.w5500_c3"   menuconfig
+idf.py help
+idf.py set-target esp32c3 -B build_w5500_c3 -D SDKCONFIG=sdkconfig.w5500_c3 -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.w5500_c3"   menuconfig
+idf.py set-target esp32c3 -B build_w5500_c3 -D  SDKCONFIG=sdkconfig.w5500_c3 -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.w5500_c3"   menuconfig
+idf.py set-target esp32c3 -B build_w5500_c3 -DSDKCONFIG=sdkconfig.w5500_c3 -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.w5500_c3"   menuconfig
+idf.py set-target esp32c3 -B build_w5500_c3 -DSDKCONFIG=sdkconfig.w5500_c3 -DSDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.w5500_c3"   menuconfig
+idf.py set-target esp32c3
+idf.py -B build_w5500_c3 -DSDKCONFIG=sdkconfig.w5500_c3 -DSDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.w5500_c3"   menuconfig
+idf.py -B build_w5500_c3 -D SDKCONFIG=sdkconfig.w5500_c3 -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.w5500_c3"   menuconfig
+idf.py -B build_w5500_c3 -D SDKCONFIG=sdkconfig.w5500_c3 -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.w5500_c3"   menuconfig
+idf.py -B build_w5500_c3 -D SDKCONFIG=sdkconfig.w5500_c3 -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.w5500_c3"   menuconfig
+cat ./build_firmware_w5500_c3.sh
+./build_firmware_w5500_c3.sh
+esptool.py
+
+
+docker run --rm -v $PWD:/project -w /project --device=/dev/ttyACM0 -e HOME=/tmp -it espressif/idf:v5.5.6

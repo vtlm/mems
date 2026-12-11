@@ -1,0 +1,57 @@
+. /mnt/build-scripts/exp2.sh /mnt/compilers/riscv64-musl-ubuntu-24.04-gcc-15.2/
+printenv
+make
+ls -la
+readelf -h uSockets.a
+make examples
+ls
+./echo_server
+readelf -h echo_server
+cd ..
+cd uWebSockets/
+make examples
+cat Makefile
+./build examples
+ls
+readelf -h EchoServer
+
+/mnt/compilers/riscv64-musl-ubuntu-24.04-gcc-15.2//bin/riscv64-unknown-linux-musl-g++ --sysroot=/mnt/compilers/riscv64-musl-ubuntu-24.04-gcc-15.2//sysroot/  -O3 -Wpedantic -Wall -Wextra -Wsign-conversion -Wconversion -DUWS_NO_ZLIB -std=c++2b -Isrc -IuSockets/src -flto=auto examples/EchoServer.cpp  uSockets/*.o  -o EchoServer
+/mnt/compilers/riscv64-musl-ubuntu-24.04-gcc-15.2//bin/riscv64-unknown-linux-musl-g++ --sysroot=/mnt/compilers/riscv64-musl-ubuntu-24.04-gcc-15.2//sysroot/  -O3 -Wpedantic -Wall -mcpu=c906fdv    -mcmodel=medany -mabi=lp64d -Wextra -Wsign-conversion -Wconversion -DUWS_NO_ZLIB -std=c++2b -Isrc -IuSockets/src -flto=auto examples/EchoServer.cpp  uSockets/*.o  -o EchoServer
+/mnt/compilers/riscv64-musl-ubuntu-24.04-gcc-15.2//bin/riscv64-unknown-linux-musl-g++ --sysroot=/mnt/compilers/riscv64-musl-ubuntu-24.04-gcc-15.2//sysroot/  -O3 -Wpedantic -Wall -mcpu=thead-c906 -mcmodel=medany -mabi=lp64d -Wextra -Wsign-conversion -Wconversion -DUWS_NO_ZLIB -std=c++2b -Isrc -IuSockets/src -flto=auto examples/EchoServer.cpp  uSockets/*.o  -o EchoServer
+/mnt/compilers/riscv64-musl-ubuntu-24.04-gcc-15.2//bin/riscv64-unknown-linux-musl-g++ --sysroot=/mnt/compilers/riscv64-musl-ubuntu-24.04-gcc-15.2//sysroot/  -O3 -Wpedantic -Wall -mcpu=thead-c906 -mcmodel=medany -mabi=lp64d -march=xtheadfmv -Wextra -Wsign-conversion -Wconversion -DUWS_NO_ZLIB -std=c++2b -Isrc -IuSockets/src -flto=auto examples/EchoServer.cpp  uSockets/*.o  -o EchoServer
+
+$CC --target-help
+/mnt/compilers/riscv64-musl-ubuntu-24.04-gcc-15.2//bin/riscv64-unknown-linux-musl-g++ --sysroot=/mnt/compilers/riscv64-musl-ubuntu-24.04-gcc-15.2//sysroot/  -O3 -Wpedantic -Wall -mcpu=thead-c906 -mcmodel=medany -mabi=lp64d -march=xtheadfmv -Wextra -Wsign-conversion -Wconversion -DUWS_NO_ZLIB -std=c++2b -Isrc -IuSockets/src -flto=auto examples/EchoServer.cpp  uSockets/*.o  -o EchoServer
+/mnt/compilers/riscv64-musl-ubuntu-24.04-gcc-15.2//bin/riscv64-unknown-linux-musl-g++ --sysroot=/mnt/compilers/riscv64-musl-ubuntu-24.04-gcc-15.2//sysroot/  -O3 -Wpedantic -Wall -mcpu=thead-c906 -mcmodel=medany -mabi=lp64d -Wextra -Wsign-conversion -Wconversion -DUWS_NO_ZLIB -std=c++2b -Isrc -IuSockets/src -flto=auto examples/EchoServer.cpp  uSockets/*.o  -o EchoServer
+/mnt/compilers/riscv64-musl-ubuntu-24.04-gcc-15.2//bin/riscv64-unknown-linux-musl-g++ --sysroot=/mnt/compilers/riscv64-musl-ubuntu-24.04-gcc-15.2//sysroot/  -O3 -Wpedantic -Wall -mcpu=thead-c906 -mcmodel=medany -mabi=lp64d -mtune=thead-c906 -Wextra -Wsign-conversion -Wconversion -DUWS_NO_ZLIB -std=c++2b -Isrc -IuSockets/src -flto=auto examples/EchoServer.cpp  uSockets/*.o  -o EchoServer
+
+cd uSockets/
+$(CC) $(CFLAGS) -DLIBUS_NO_SSL -std=c11 -Isrc -O3 -c src/*.c src/eventing/*.c src/crypto/*.c
+printenv
+$CC
+$(CC)
+$CC $CFLAGS -DLIBUS_NO_SSL -std=c11 -Isrc -O3 -c src/*.c src/eventing/*.c src/crypto/*.c
+cd ..
+/mnt/compilers/riscv64-musl-ubuntu-24.04-gcc-15.2//bin/riscv64-unknown-linux-musl-g++ --sysroot=/mnt/compilers/riscv64-musl-ubuntu-24.04-gcc-15.2//sysroot/  -O3 -Wpedantic -Wall -mcpu=thead-c906 -mcmodel=medany -mabi=lp64d -mtune=thead-c906 -Wextra -Wsign-conversion -Wconversion -DUWS_NO_ZLIB -std=c++2b -Isrc -IuSockets/src -flto=auto examples/EchoServer.cpp  uSockets/*.o  -o EchoServer
+cd uSockets/
+ls -la
+rm *.o
+ls -la
+$CC $CFLAGS -DLIBUS_NO_SSL -std=c11 -Isrc -O3 -c src/*.c src/eventing/*.c src/crypto/*.c
+ls -la
+cd ..
+/mnt/compilers/riscv64-musl-ubuntu-24.04-gcc-15.2//bin/riscv64-unknown-linux-musl-g++ --sysroot=/mnt/compilers/riscv64-musl-ubuntu-24.04-gcc-15.2//sysroot/  -O3 -Wpedantic -Wall -mcpu=thead-c906 -mcmodel=medany -mabi=lp64d -mtune=thead-c906 -Wextra -Wsign-conversion -Wconversion -DUWS_NO_ZLIB -std=c++2b -Isrc -IuSockets/src -flto=auto examples/EchoServer.cpp  uSockets/*.o  -o EchoServer
+ls -la
+readelf -h EchoServer
+
+. /mnt/build-scripts/exp2.sh /mnt/compilers/riscv64-musl-x86-64-gcc-10.2
+$CC --version
+cd uSockets/
+rm *.o
+$CC $CFLAGS -DLIBUS_NO_SSL -std=c11 -Isrc -O3 -c src/*.c src/eventing/*.c src/crypto/*.c
+ls -la
+cd ..
+/mnt/compilers/riscv64-musl-x86-64-gcc-10.2/bin/riscv64-unknown-linux-musl-g++ --sysroot=/mnt/compilers/riscv64-musl-x86-64-gcc-10.2/sysroot/  -O3 -Wpedantic -Wall -mcpu=thead-c906 -mcmodel=medany -mabi=lp64d -mtune=thead-c906 -Wextra -Wsign-conversion -Wconversion -DUWS_NO_ZLIB -std=c++2b -Isrc -IuSockets/src -flto=auto examples/EchoServer.cpp  uSockets/*.o  -o EchoServer
+/mnt/compilers/riscv64-musl-x86-64-gcc-10.2/bin/riscv64-unknown-linux-musl-g++ --sysroot=/mnt/compilers/riscv64-musl-x86-64-gcc-10.2/sysroot/  -O3 -Wpedantic -Wall -mcpu=thead-c906 -mcmodel=medany -mabi=lp64d -mtune=thead-c906 -Wextra -Wsign-conversion -Wconversion -DUWS_NO_ZLIB -std=c++20 -Isrc -IuSockets/src -flto=auto examples/EchoServer.cpp  uSockets/*.o  -o EchoServer
+/mnt/compilers/riscv64-musl-x86-64-gcc-10.2/bin/riscv64-unknown-linux-musl-g++ --sysroot=/mnt/compilers/riscv64-musl-x86-64-gcc-10.2/sysroot/  -O3 -Wpedantic -Wall -mcpu=c906fdv    -mcmodel=medany -mabi=lp64d -mtune=c906fdv    -Wextra -Wsign-conversion -Wconversion -DUWS_NO_ZLIB -std=c++20 -Isrc -IuSockets/src -flto=auto examples/EchoServer.cpp  uSockets/*.o  -o EchoServer
+

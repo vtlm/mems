@@ -1,0 +1,77 @@
+#recheck until "here:"
+
+export CARGO_TARGET_RISCV64GC_UNKNOWN_LINUX_GNU_LINKER=riscv64-linux-gnu-gcc
+
+rm -rf target/ff/cc/build
+cmake -S . -B target/ff/cc/build -DBUILD_EXAMPLES=ON -DBUILD_CXX=OFF
+cmake --build target/ff/cc/build
+
+#use docker for newest glibc
+#inside container, check for work
+/mnt/compilers/riscv64-musl-ubuntu-24.04-gcc-15.2/bin/riscv64-unknown-linux-musl-gcc --version
+#or
+ldd --version
+
+./my_build_docker.sh
+cmake -S . -B target/ff/cc/build -DBUILD_EXAMPLES=ON -DBUILD_CXX=OFF
+cmake -S . -B target/ff/cc/build -DBUILD_EXAMPLES=OFF -DCMAKE_INSTALL_PREFIX=target/ff/cc/install -DBUILD_CXX=OFF -DRUST_BUILD_ARTIFACT_PATH="$( pwd )/target/riscv64gc-unknown-linux-musl/release"
+
+###here:
+#in iceoryx2 dir:
+
+#?
+rustup target add riscv64gc-unknown-linux-gnu
+
+cross build --target riscv64gc-unknown-linux-musl --release --package iceoryx2-ffi-c
+
+#in container:
+
+CONTAINER ID   IMAGE                  COMMAND       CREATED        STATUS                      PORTS     NAMES
+0a2e78bfb635   rust-devel:ipc-ws      "/bin/bash"   2 weeks ago    Exited (0) 11 seconds ago             xenodochial_galois
+
+cd /mnt
+#/mnt equ /wrk on host
+
+cd build-scripts
+. ./exp.sh riscv64-musl-ubuntu-24.04-gcc-15.2
+#check CC, CXX
+printenv
+
+cd IPC/iceoryx2/
+
+#build artifact
+rm -rf target/ff/cc/build
+cmake -S . -B target/ff/cc/build -DBUILD_EXAMPLES=OFF -DCMAKE_INSTALL_PREFIX=target/ff/cc/install -DBUILD_CXX=OFF -DRUST_BUILD_ARTIFACT_PATH="$( pwd )/target/riscv64gc-unknown-linux-musl/release"
+cmake --build target/ff/cc/build
+cmake --install target/ff/cc/build
+
+#build executables
+./my_build_docker.sh
+cmake --build target/ff/out-of-tree/examples/c/publish_subscribe/
+
+./my_build_docker_cross_language_communication_basics.sh
+cmake --build target/ff/out-of-tree/examples/c/cross_language_communication_basics/
+
+#build executables after container restart
+cd /mnt/build-scripts/
+. ./exp.sh riscv64-musl-ubuntu-24.04-gcc.2026.04.26-15.2.0
+cd /mnt/IPC/iceoryx2/
+./iceoryx2_my_build_docker_cross_language_communication_basics.sh
+cmake --build target/ff/out-of-tree/examples/c/cross_language_communication_basics
+
+#build native executables
+cmake -S . -B target/ff/cc/build_native -DBUILD_EXAMPLES=ON -DBUILD_CXX=OFF
+cmake --build target/ff/cc/build_native
+./target/ff/cc/build_native/examples/c/cross_language_communication_basics/example_c_cross_language_communication_basics_publisher_pthread
+
+#copy lib to target host
+scp iceoryx2/target/riscv64gc-unknown-linux-musl/release/libiceoryx2_ffi_c.so  root@192.168.0.153:/mnt/system/usr/lib/3rd
+
+#working copy
+
+cmake -S . -B target/ff/cc/build -DBUILD_EXAMPLES=OFF -DCMAKE_INSTALL_PREFIX=target/ff/cc/install -DBUILD_CXX=OFF -DRUST_BUILD_ARTIFACT_PATH="$( pwd )/target/riscv64gc-unknown-linux-musl/release"
+cmake --build target/ff/cc/build
+cmake --install target/ff/cc/build
+
+./my_build_docker_cross_language_communication_basics.sh
+cmake --build target/ff/out-of-tree/examples/c/cross_language_communication_basics/

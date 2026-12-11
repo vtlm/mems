@@ -1,0 +1,4 @@
+ubuntu@riscv-devel:/mnt/milk-v/duo-examples/hello-world$ make
+/mnt/milk-v/duo-examples/host-tools/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-gcc -mcpu=thead-c906 -march=rv64imafdcv -mcmodel=medany -mabi=lp64d -O3 -DNDEBUG -I/mnt/milk-v/duo-examples/include/system -o helloworld.o -c helloworld.c
+/mnt/milk-v/duo-examples/host-tools/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-gcc -mcpu=thead-c906 -march=rv64imafdcv -mcmodel=medany -mabi=lp64d -O3 -DNDEBUG -I/mnt/milk-v/duo-examples/include/system -o helloworld helloworld.o -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -L/mnt/milk-v/duo-examples/libs/system/musl_riscv64
+
