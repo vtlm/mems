@@ -1,0 +1,78 @@
+build image
+
+git clone https://github.com/milkv-duo/duo-buildroot-sdk-v2.git --depth=1
+wget https://github.com/milkv-duo/duo-buildroot-sdk-v2/releases/download/dl/dl.tar
+tar xvf ./dl.tar -C ./duo-buildroot-sdk-v2/buildroot/
+cd duo-buildroot-sdk-v2/
+docker run --privileged -itd --name duodocker -v "$(pwd)":/home/work milkvtech/milkv-duo:latest /bin/bash
+docker ps -a
+docker exec -it 8edea33c2239 /bin/bash
+
+
+###
+
+cd where dir host-tools
+
+export PATH=$PATH:$(pwd)/host-tools/gcc/riscv64-linux-musl-x86_64/bin
+riscv64-unknown-linux-musl-gcc --version
+
+
+. ./duo-tdl-examples/envsetup.sh
+//select cpu & arch
+
+
+mkdir build-paho-mqtt
+cd build-paho-mqtt/
+cmake ../paho.mqtt.c/
+cmake --build .
+
+
+### new
+
+v@vivo:/mnt/milkv$ cat riscv-envsetup.sh
+export PATH=$PATH:$(pwd)/host-tools/gcc/riscv64-linux-musl-x86_64/bin
+. ./duo-tdl-examples/envsetup.shv@vivo:/mnt/milkv$
+
+v@vivo:/mnt/milkv$ . ./riscv-envsetup.sh
+
+
+v@R7-7700-mx:/mnt/milk-v/duo-buildroot-sdk-v2-o2$ scp tdl_sdk/install/bin/sample_vi_od root@192.168.0.153:/mnt/system/usr/bin
+
+#in container
+cd duo-buildroot-sdk-v2-o2/
+export FORCE_UNSAFE_CONFIGURE=1
+. ./build/envsetup_milkv.sh 
+build_tdl_sdk 
+scp tdl_sdk/install/bin/sample_vi_od root@192.168.0.153:/mnt/system/usr/bin
+
+
+cd /mnt
+ls
+cd milk-v/duo-buildroot-sdk-v2-o2
+export FORCE_UNSAFE_CONFIGURE=1
+. ./build/envsetup_milkv.sh 
+build_tdl_sdk 
+pwd
+
+
+#change buildroot config
+
+cd /mnt/milk-v/duo-buildroot-sdk-v2-o2/buildroot/output/milkv-duo256m-musl-riscv64-sd/
+make targets
+make menuconfig
+
+
+#for duo
+
+git clone https://github.com/milkv-duo/cvitek-tdl-sdk-cv180x.git cvitek-tdl-sdk-cv180x-orig
+export PATH=$PATH:$(pwd)/host-tools/gcc/riscv64-linux-musl-x86_64/bin/
+echo $PATH
+cd cvitek-tdl-sdk-cv180x-orig/
+cd sample/
+./compile_sample.sh 
+scp -O cvi_tdl/sample_vi_fd root@192.168.0.111:/mnt/system
+scp -O cvi_tdl/sample_vi_fd root@192.168.0.111:/mnt/system/sample_vi_fd_cvi_tdl_sdk_orig
+mpv rtsp://192.168.0.111/h264
+
+
+
