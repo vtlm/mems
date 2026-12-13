@@ -13,10 +13,8 @@ sudo systemctl disable systemd-resolved systemd-resolved-monitor.socket systemd-
 sudo systemctl mask systemd-resolved systemd-resolved-monitor.socket systemd-resolved-varlink.socket
 
 
-#set static ip for wlan with
-#1 in /etc/network/interfaces
-#or, if use sysytemd-networkd
-# create file
+#set static ip for wlan with 1 in /etc/network/interfaces
+#or, if use sysytemd-networkd create file
 
 /etc/systemd/network/80-wifi-ap.network
 
