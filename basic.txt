@@ -23,6 +23,10 @@ cat -n e.txt | sort -uk2 | sort -n | cut -f2- >esp32.txt
 
 
 sudo hostnamectl set-hostname orangepi3-lts-12
+#if error: sudo: unable to resolve host orangepi3-lts-12: System error
+#/etc/hosts
+127.0.1.1   orangepi3-lts-12
+
 timedatectl set-ntp true
 
 ls -la d*

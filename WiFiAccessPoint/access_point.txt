@@ -1,3 +1,8 @@
+#https://oneuptime.com/blog/post/2026-03-02-set-up-wifi-access-point-ubuntu/view
+
+
+
+
 #disable systemd-resolved
 
 sudo ss -lp "sport = :domain"
@@ -36,7 +41,7 @@ IPv6AcceptRA=no
 sudo apt install hostapd dnsmasq
 
 
-#edit /etc/dansmasq.conf
+#edit /etc/dnsmasq.conf
 
 domain-needed
 bogus-priv

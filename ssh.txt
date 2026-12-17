@@ -14,13 +14,18 @@ ssh-keygen -t ecdsa -b 521
 
 ssh-copy-id -i ~/.ssh/id_ecdsa.pub v@192.168.94.117
 ssh-copy-id -i ~/.ssh/id_ecdsa.pub v@375333526167.dyndns.mts.by
+
+#custom port
+ssh-copy-id -i ~/.ssh/id_ecdsa.pub -p 5226 v@192.168.0.12
+
 ssh-copy-id -i ~/.ssh/id_ecdsa.pub -o ProxyJump=192.168.94.117 root@192.168.0.153
 ssh-copy-id -i ~/.ssh/id_ecdsa.pub -o ProxyJump=v@375333526167.dyndns.mts.by root@192.168.0.154
 
 ssh 'v@192.168.94.117'
 
-ssh v@192.168.94.117 -p 5226
-ssh v@375333526167.dyndns.mts.by -p 5226
+ssh -p '5226' 'v@192.168.0.12'
+ssh -p 5226 v@192.168.94.117
+ssh -p 5226 v@375333526167.dyndns.mts.by
 
 
 ssh-keygen -f "/home/v/.ssh/known_hosts" -R "192.168.0.153"
